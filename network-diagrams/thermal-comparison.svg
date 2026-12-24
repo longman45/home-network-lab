@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 385" role="img" aria-labelledby="title desc">
+<title id="title">Average HDD temperature at four historical checkpoints</title>
+<desc id="desc">45.5 degrees Celsius originally; 30.7 degrees after initial Noctua overnight observation. A 14.8 degree reduction. Conditions varied.</desc>
+<rect width="850" height="385" rx="18" fill="#f4f7fa"/>
+<g font-family="Arial, sans-serif" fill="#25394c">
+<text x="30" y="38" font-size="23" font-weight="700">HDD cooling observations</text>
+<text x="30" y="63" font-size="14" fill="#526779">Historical checkpoints; not a controlled benchmark.</text>
+<line x1="222.0" x2="222.0" y1="84" y2="298" stroke="#d8e2e9"/><text x="222.0" y="320" text-anchor="middle" font-size="13">0°</text>
+<line x1="309.0" x2="309.0" y1="84" y2="298" stroke="#d8e2e9"/><text x="309.0" y="320" text-anchor="middle" font-size="13">10°</text>
+<line x1="396.0" x2="396.0" y1="84" y2="298" stroke="#d8e2e9"/><text x="396.0" y="320" text-anchor="middle" font-size="13">20°</text>
+<line x1="483.0" x2="483.0" y1="84" y2="298" stroke="#d8e2e9"/><text x="483.0" y="320" text-anchor="middle" font-size="13">30°</text>
+<line x1="570.0" x2="570.0" y1="84" y2="298" stroke="#d8e2e9"/><text x="570.0" y="320" text-anchor="middle" font-size="13">40°</text>
+<line x1="657.0" x2="657.0" y1="84" y2="298" stroke="#d8e2e9"/><text x="657.0" y="320" text-anchor="middle" font-size="13">50°</text>
+<line x1="744.0" x2="744.0" y1="84" y2="298" stroke="#d8e2e9"/><text x="744.0" y="320" text-anchor="middle" font-size="13">60°</text>
+<text x="30" y="121" font-size="15">Factory baseline</text><rect x="222" y="100" width="395.8" height="31" rx="5" fill="#d97706"/><text x="626.8" y="121" font-size="15" font-weight="bold">45.5°C</text>
+<text x="30" y="173" font-size="15">Factory high</text><rect x="222" y="152" width="361.0" height="31" rx="5" fill="#dc9b37"/><text x="592.0" y="173" font-size="15" font-weight="bold">41.5°C</text>
+<text x="30" y="225" font-size="15">Pre-replacement</text><rect x="222" y="204" width="355.0" height="31" rx="5" fill="#718caa"/><text x="586.0" y="225" font-size="15" font-weight="bold">40.8°C</text>
+<text x="30" y="277" font-size="15">Noctua overnight</text><rect x="222" y="256" width="267.1" height="31" rx="5" fill="#138a79"/><text x="498.1" y="277" font-size="15" font-weight="bold">30.7°C</text>
+<text x="30" y="363" font-size="17" font-weight="bold" fill="#138a79">14.8°C below the original baseline · 10.1°C below pre-replacement</text></g></svg>

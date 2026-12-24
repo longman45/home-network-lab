@@ -1,112 +1,62 @@
-# Project 01 — Home Network Infrastructure Build
+# Project 01 — Physical Network Infrastructure
 
-## Overview
+**Status:** Installed and checked by March 2026. Cable certification was outside the scope of the build.
 
-This project documents the full design and installation of a new home network from the ground up — replacing an ISP-provided gateway setup with enterprise-grade UniFi hardware, running CAT6 cabling throughout the house, installing network drops, deploying wireless access points, and standing up a surveillance camera system. This infrastructure serves as the physical foundation for all subsequent lab projects.
+## Objective
 
----
+Build a centrally managed wired and wireless network from the ground up. Replace reliance on the ISP gateway's routing and wireless functions, establish structured cabling, and create a reliable physical base for future network and systems labs.
 
-## Objectives
+## Design and equipment
 
-- Replace AT&T BGW320 gateway with a managed UniFi environment
-- Design and install structured CAT6 cabling throughout the home
-- Deploy wired network drops for workstations and media devices
-- Provide full wireless coverage across the main house, MIL suite, garage, and yard
-- Install UniFi security cameras as part of the initial infrastructure build
-- Document the process as a repeatable, professional-grade installation
+| Component | Role |
+|---|---|
+| AT&T BGW320 gateway | Fiber termination and IP passthrough |
+| UniFi Dream Machine Pro | Primary routing, firewall, controller and device management |
+| UniFi Switch Pro Max 16 PoE | Managed switching and PoE distribution (current core) |
+| Two UniFi U7 Lite access points | Wired wireless access; placement designed for coverage |
+| Two G6 Turret cameras | Wired PoE cameras managed through UniFi Protect |
+| CAT6 and keystone terminations | Structured cabling to clients and network devices |
 
----
-
-## Hardware Used
-
-| Device | Role |
-|--------|------|
-| AT&T BGW320 | ISP gateway (configured for IP passthrough) |
-| UniFi Dream Machine Pro (UDM Pro) | Primary router, firewall, and network controller |
-| UniFi Switch Pro Max 16 PoE | Core managed switch |
-| UniFi U7 Lite × 2 | Wireless access points |
-| UniFi G6 Turret × 2 | PoE security cameras |
-| CAT6 cable | Structured wiring throughout home |
-
----
-
-## Network Drop Layout
-
-6 total wired drops installed across three locations:
-
-| Location | Drops | Purpose |
-|----------|-------|---------|
-| Home Office | 2 | Primary workstation and lab equipment |
-| Media Center | 2 | TV and streaming devices |
-| MIL Suite | 2 | Workstation and general use |
-
----
-
-## Wireless Coverage Design
-
-AP placement was planned using the **UniFi Design Center** prior to installation to validate coverage before running any cable.
-
-| AP | Location | Coverage Area |
-|----|----------|---------------|
-| U7 Lite #1 | Master bedroom closet | Centrally located — covers the majority of the main house |
-| U7 Lite #2 | Laundry room | Covers MIL suite above, garage, laundry room, and partial yard coverage for outdoor use |
-
-Both APs are wired via PoE back to the UniFi Switch Pro Max 16 PoE, eliminating any wireless backhaul dependency.
-
----
-
-## Planning Phase
-
-Before touching a single wall, the network layout was designed using the **UniFi Design Center** — a planning tool that allows you to import a floor plan, place devices, and visualize expected signal coverage. This step drove both AP placement decisions and confirmed that two APs would be sufficient to cover the full footprint including the detached MIL suite and garage.
-
-Cable routing was mapped room by room with the goal of running all drops back to a central termination point where the UDM Pro and switch are located.
-
----
+The initial network used a compact PoE switch before the later Pro Max upgrade. See [Project 03](../03-high-speed-networking/README.md). The original ISP gateway remains in the path; physical removal was researched but has not been completed.
 
 ## Installation
 
-### CAT6 Cabling
+1. Modeled coverage with UniFi Design Center before committing to AP positions and cable routes.
+2. Planned a central termination point for the gateway and switch.
+3. Ran and terminated six client drops using CAT6, keystone jacks, and wall plates.
+4. Added two wired AP runs and two PoE camera runs in the initial build, for ten runs total.
+5. Adopted APs into UniFi Network and cameras into UniFi Protect.
+6. Configured IP passthrough so the UDM Pro performs primary routing and policy enforcement.
 
-All drops were run using CAT6 cable and terminated with keystone jacks into wall plates. Cable runs were routed through walls and attic space back to the central equipment location.
+### Reusing the coax openings
 
-**Total runs:** 6 network drops + 2 AP drops + 2 camera drops = 10 CAT6 runs
+The original plan was to use existing coaxial cable as a guide for CAT6. On inspection, it was stapled to the framing and could not be used as a pull guide. I removed the obsolete drops and reused existing wall openings instead. This avoided unnecessary new penetrations and provided a cleaner permanent installation.
 
-### Obstacle — Coax to CAT6 Conversion
+## October 2026 inventory
 
-The original plan was to use existing coax cable conduit paths to fish CAT6 through the walls. After opening the walls it became clear the coax was **stapled directly to the studs** and could not be used as a pull guide.
+UniFi listed two U7 Lite access points, two G6 Turret cameras and one additional G6 Instant. The G6 Instant uses Wi-Fi, so the original 10 CAT6 runs still account for six client drops, two access points and two cameras.
 
-**Solution:** Rather than abandoning those wall paths, the existing coax drops were removed entirely and the same wall openings were reused to install CAT6 drops in their place. This turned a potential setback into a clean result — the coax infrastructure that was no longer needed was replaced with usable network infrastructure using the same wall penetrations.
+## Validation
 
----
+| Test | Recorded result |
+|---|---|
+| Six wired drops | Connectivity and negotiated link speed checked after termination |
+| AP adoption | Both initial APs adopted; wireless coverage checked |
+| Camera adoption | Initial camera live feeds verified in Protect |
+| ISP routing | IP passthrough confirmed in original project; UDM received the WAN address |
+| Device inventory | Initial devices visible in controller |
 
-## ISP Gateway Configuration
+These are historical installation checks recorded in the original project, not fresh independent cable certification measurements. No claim is made about measured signal levels or cable test certification.
 
-The AT&T BGW320 was configured in **IP Passthrough mode**, assigning the public IP directly to the UDM Pro. This effectively removes the BGW320 from the routing path and eliminates double-NAT, while keeping the ONT connection intact since AT&T fiber requires their gateway for authentication.
+## Lessons learned
 
-**Future plan:** Replace the BGW320 entirely using **XGS-PON** with a third-party ONT, removing the ISP gateway from the equation altogether once that path is available.
+- Plan coverage and cable routes before installation, but inspect physical routing before assuming an existing cable can serve as a pull guide.
+- A wired PoE backhaul simplifies device power and reduces wireless backhaul dependencies.
+- Establish a physical baseline before changing VLAN, firewall or routing configuration.
+- Separate an ISP passthrough configuration from a true gateway replacement; they are different projects.
 
----
+## Evidence and next steps
 
-## Camera Installation
+Initial installation records are summarized above. A sanitized cable test report or annotated equipment photograph could strengthen the case study in the future. Location-specific layout and camera placement are intentionally omitted.
 
-Two UniFi G6 Turret cameras were installed as part of this build, powered via PoE from the switch. Cameras are managed through the UniFi Protect application running on the UDM Pro.
-
-Additional cameras are planned as the surveillance system expands.
-
----
-
-## Validation & Testing
-
-- All 6 network drops tested for connectivity and link speed post-termination
-- Both U7 Lite APs adopted into UniFi controller and verified for expected coverage
-- Both G6 Turret cameras adopted into UniFi Protect and confirmed live feed
-- IP Passthrough confirmed — UDM Pro receiving public IP with no double-NAT
-- Full device inventory visible in UniFi controller with no orphaned or unadopted devices
-
----
-
-## Lessons Learned
-
-- **Plan before you pull.** Using the UniFi Design Center before installation prevented wasted cable runs and validated AP placement before anything was mounted. The coverage maps matched real-world performance closely.
-- **Survey before you commit to a routing strategy.** The coax pull plan was reasonable on paper — checking the actual cable situation before committing to that approach would have saved some time. That said, the conversion worked cleanly and the end result was better than the original coax anyway.
-- **PoE simplifies everything.** Running a single CAT6 drop to each AP and camera rather than managing separate power runs kept the installation clean and reduced the number of variables during troubleshooting.
+[All projects](../../README.md#all-ten-projects) · [Skills and evidence](../../docs/skills.md) · [Runbook](../../docs/runbook.md)

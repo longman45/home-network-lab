@@ -1,189 +1,55 @@
-# home-network-lab
-# Home Network & Cybersecurity Lab
+# Home network and cybersecurity lab
 
-## About Me
+I’m Adam, an athletic trainer moving into IT and cybersecurity. I wired my home network, configured UniFi routing and switching, and run seven applications on TrueNAS. When the NAS disappeared after maintenance, I traced the outage from a missing link to the Linux bridge that applications depended on.
 
-I'm Adam — an Athletic Trainer making a deliberate career transition into IT and cybersecurity. After over a decade working in some of the most high-pressure, fast-moving healthcare environments imaginable (college sports, clinical orthopedics, and Air Force Special Operations), I've decided to turn a long-time passion and hobby into a profession.
+Clinical work taught me to triage problems, document decisions and explain what changed. These projects show how I apply those habits in my own home lab. They describe personal projects, separate from paid IT experience.
 
-My background isn't your typical IT origin story. I started as a nursing student, realized I wanted something more dynamic, and pivoted to Athletic Training — a field where nothing is textbook and creative problem solving isn't optional, it's survival. That path took me from graduate school at Auburn University (working with the football team) to running a high-volume orthopedic clinic, coordinating what was the first FDA-observed stem cell cartilage regeneration study in the United States, and eventually doing performance rehabilitation with members of AFSOC.
+## Three case studies
 
-Along the way I learned to manage complex systems, communicate technical information to everyone from surgeons to patients who just want to know if they can play Saturday, and adapt quickly when the plan falls apart which it sometimes does.
+| Start here | What I did | How I checked it |
+|---|---|---|
+| [Building the network](projects/01-network-infastructure-build/README.md) | Pulled 10 CAT6 runs after finding the old coax stapled in place | Checked six wired drops, adopted both access points and verified the two wired camera feeds |
+| [Recovering a 10GbE link](projects/03-high-speed-networking/README.md#network-loss-after-maintenance) | Traced an inactive bridge to the wrong socket on a dual-port adapter | Confirmed carrier, 10 Gb/s full duplex, an active bridge and application recovery |
+| [Moving app storage to NVMe](projects/09-nvme-migration-and-recovery/README.md) | Preserved rollback snapshots and moved 11 managed datasets while leaving bulk data on HDDs | Verified mounts and 11 healthy running containers across seven apps. First local replication succeeded. Restore testing is pending. |
 
-IT and cybersecurity aren't a departure from that. They're the same skillset in a different domain. This lab is where I'm building the technical foundation to match.
+**December 23, 2026 checkpoint** · [Skills and evidence](docs/skills.md) · [Maintenance runbook](docs/runbook.md) · [Validation register](docs/validation-register.md)
 
----
+## Architecture evolution
 
-## Overview
+| Milestone | Change | What remains open |
+|---|---|---|
+| By March 2026 | ISP passthrough, UniFi gateway, compact PoE switch and wired access points | Historical connectivity checks only |
+| October 2026 inventory | Two U7 Lite access points, two G6 Turret cameras and a wireless G6 Instant | Wireless camera added no cable run |
+| December 2026 network review | Gateway handles routing, DHCP and firewall policy. The Layer 2 switch carries a 10GbE SFP+ uplink. The NAS moved to Trusted and its former VLAN still exists. | Retest permitted and denied paths |
+| December 22–23, 2026 | Recovered the NAS link after fan and SSD installation, then migrated managed app storage | Verify recurring replication and test an isolated restore before moving more data |
 
-This repository documents my hands-on experience designing, building, troubleshooting, and securing a segmented home network environment. The lab simulates real-world enterprise networking and cybersecurity scenarios and is continuously updated as new hardware, configurations, and troubleshooting cases are completed.
+[Network diagrams](network-diagrams/README.md) · [Hardware and services](docs/current-state.md) · [Change log](CHANGELOG.md)
 
----
+## All ten projects
 
-## Objectives
+| Project | Evidence and current status |
+|---|---|
+| [01 · Physical infrastructure](projects/01-network-infastructure-build/README.md) | Implemented: structured cabling, PoE, wireless design, ISP passthrough |
+| [02 · Segmentation and firewall](projects/02-network-segmentation/README.md) | Implemented with ongoing policy audit; scoped monitoring exception validated |
+| [03 · Switching and 10GbE](projects/03-high-speed-networking/README.md) | Implemented: switch and NIC upgrade, physical-link/bridge troubleshooting |
+| [04 · NAS and ZFS architecture](projects/04-truenas-storage/README.md) | Operating: RAIDZ2, independent boot pool, dataset hierarchy; backup limitations documented |
+| [05 · Self-hosted applications and DNS](projects/05-self-hosted-services/README.md) | Seven applications, 11 healthy running containers; host-path migration remains |
+| [06 · Remote access](projects/06-secure-remote-access/README.md) | Tested Tailscale remote access and exit-node operation; current ACL audit pending |
+| [07 · Monitoring](projects/07-observability/README.md) | Initial monitor deployment; ICMP fix confirmed; notification delivery not yet verified |
+| [08 · Thermal and energy optimization](projects/08-thermal-and-power/README.md) | Hardware upgrade and initial thermal measurements complete; tuning planned |
+| [09 · NVMe migration and recovery](projects/09-nvme-migration-and-recovery/README.md) | Initial managed-app migration and replication successful; restore test outstanding |
+| [10 · Troubleshooting log](projects/10-troubleshooting/README.md) | Evidence-based incident records, including unresolved or partially verified items |
 
-* Build a secure, scalable, and high-performance home network
-* Implement network segmentation using VLANs
-* Configure firewall rules to control and restrict traffic
-* Deploy and expand network-attached storage (NAS)
-* Implementing and running containers
-* Gain hands-on experience with enterprise-grade networking hardware
-* Develop virtualization skills
-* Document all work as a professional portfolio for IT and cybersecurity roles
+## What I measured
 
----
+The first overnight HDD average with the new fans at full speed was **30.7°C**, compared with **40.8°C** immediately before replacement and **45.5°C** at the original baseline. Workloads and conditions varied. [See the thermal measurements](projects/08-thermal-and-power/README.md#recorded-thermal-checkpoints).
 
-## Lab Environment
+I also configured **15 initial monitors**. A narrow firewall exception restored the switch check. Phone notification delivery still needs an end-to-end test.
 
-### Core Network Hardware
+## About my training
 
-* **UniFi Dream Machine Pro (UDM Pro)** — primary router/firewall/controller
-* **UniFi Switch Pro Max 16 PoE** — upgraded from UniFi Switch Lite 8 PoE
-* **UniFi U6 Access Points** — multiple units for full wireless coverage
+My background includes cyber defense analyst training at UWF. My training history also includes CompTIA Security+ and ISC2 Certified in Cybersecurity (CC). Current certification status is unverified.
 
-### Storage & Compute
+[Planned work](docs/roadmap.md) · [Case study guide](docs/project-template.md)
 
-* **TrueNAS SCALE** — NAS running on dedicated hardware with all onboard SATA ports utilized
-* **Upgraded NIC** — added for increased throughput and multi-interface connectivity
-* Storage expansion in planning (HBA / SATA expansion card evaluation underway)
-
-### Networking Capabilities
-
-* 1Gb / 2.5Gb / 10Gb networking
-* DAC (Direct Attach Copper) cables for high-speed interconnects
-* VLAN segmentation across wired and wireless networks
-* Multiple SSIDs mapped to dedicated VLANs
-* Layer 2 and Layer 3 traffic management
-
-### Devices & Segments
-
-* Trusted devices (workstations, phones)
-* IoT devices (Thermostat, smart home devices)
-* Guest devices
-* Network infrastructure management interfaces
-
----
-
-## Network Segmentation
-
-The network is segmented to reflect enterprise best practices:
-
-| VLAN | Purpose | Access Level |
-|------|---------|--------------|
-| Management | Infrastructure & admin interfaces | Strictly controlled |
-| Trusted | Personal workstations & phones | Full internal access |
-| IoT | Smart home devices | Internet only, no lateral access |
-| Guest | Visitor devices | Internet only, isolated |
-
-**Firewall rules enforce:**
-
-* IoT → Trusted: blocked
-* Guest → Internal: blocked
-* Management traffic: allowed only where explicitly required
-
----
-
-## Security Implementation
-
-* **UniFi IDS/IPS** — enabled for inline traffic inspection and threat detection
-* **Country-based geo-blocking** — reduces external attack surface
-* **VLAN isolation** — prevents lateral movement between network segments
-* **Firewall rule validation** — regularly tested to confirm intended behavior
-
----
-
-## Key Skills Demonstrated
-
-* VLAN design and implementation (802.1Q)
-* Firewall rule creation and traffic isolation
-* Intrusion detection and prevention (IDS/IPS)
-* Network security hardening (geo-blocking, segmentation)
-* Layer 2 / Layer 3 networking
-* High-speed networking (DAC, multi-gig, 10Gb)
-* NAS deployment and storage planning (TrueNAS SCALE)
-* Hardware installation (NIC, switching infrastructure)
-* Network troubleshooting and root cause analysis
-
----
-
-## Projects
-
-Detailed project documentation is located in the `/projects` directory. Each write-up follows a structured case study format (see Documentation Approach below).
-
-| Project | Status |
-|---------|--------|
-| VLAN Segmentation Implementation | In progress |
-| Firewall Rules & Traffic Isolation | In progress |
-| TrueNAS SCALE Setup and Storage Expansion | In progress |
-| NIC Installation and Network Interface Configuration | In progress |
-| Switch Upgrade: PoE Lite → Switch Pro Max 16 PoE | In progress |
-| AT&T Gateway Passthrough Configuration | In progress |
-| IoT Network Troubleshooting (Ecobee connectivity) | In progress |
-| SATA Expansion Planning | In progress |
-| High-Speed Networking with DAC Connections | In progress |
-
----
-
-## Network Diagram
-
-A full network diagram is available in the `/network-diagrams` folder, illustrating topology, VLAN structure, and device relationships.
-
----
-
-## Documentation Approach
-
-Each project is structured as a technical case study and includes:
-
-* **Objective** — the problem being solved or goal being pursued
-* **Tools & Technologies** — hardware, software, and protocols involved
-* **Implementation** — step-by-step walkthrough
-* **Configuration Details** — relevant settings and rule logic
-* **Validation & Testing** — how results were confirmed
-* **Screenshots** — proof of work
-* **Lessons Learned** — what broke, what I'd do differently
-
----
-
-## Virtualization (Current Focus)
-
-Currently standing up a Proxmox environment to extend the lab:
-
-* Proxmox VE installation and initial configuration underway
-* Planning virtualized workloads and lab services (pfSense, security tooling, etc.)
-* Integration with existing UniFi network segmentation and TrueNAS storage
-
----
-
-## Real-World Troubleshooting Experience
-
-Active troubleshooting scenarios documented in this lab include:
-
-* Diagnosing Ecobee thermostat connectivity failures across VLANs (mDNS/Bonjour forwarding)
-* Resolving NIC and interface configuration issues on TrueNAS SCALE
-* Identifying SATA port saturation and evaluating HBA expansion options
-* Validating firewall rules and inter-VLAN segmentation behavior
-* Managing switching infrastructure upgrades with minimal downtime
-
----
-
-## Certifications & Training
-
-* CompTIA Security+ CE (active)
-* ISC2 Certified in Cybersecurity (CC)
-* CompTIA Network+ (in progress)
-* CompTIA CySA+ (in progress)
-* UWF Cyber Defense Analyst Pathway (March 2026)
-
----
-
-## Future Improvements
-
-* Centralized logging and SIEM-style monitoring (Graylog or similar)
-* Expanded IDS/IPS tuning and custom alerting
-* Proxmox lab deployment with virtualized security tooling
-* Automated configuration backups (UniFi + TrueNAS)
-* Vulnerability scanning and internal security auditing
-* Advanced network monitoring (Grafana + Prometheus or similar)
-
----
-
-*Last updated: March 2026*
+Public examples omit addresses, VLAN IDs, port assignments, physical locations, private names, credentials and policy exports. The measurements describe recorded checks, not live telemetry.
